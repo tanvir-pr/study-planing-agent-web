@@ -34,9 +34,13 @@ study-planing-agent-web/
 |   |-- calendar_port.py
 |   |-- memory_store.py
 |   `-- study_repository.py
+|-- factories/
+|   |-- __init__.py
+|   `-- calendar_factory.py
 |-- adapters/
 |   |-- __init__.py
 |   |-- fake_calendar.py
+|   |-- logging_calendar.py
 |   |-- sqlite_database.py
 |   |-- sqlite_memory.py
 |   `-- sqlite_repository.py
@@ -75,6 +79,12 @@ study-planing-agent-web/
     |   |-- normalization.md
     |   |-- mapping.md
     |   `-- queries.md
+    |-- design-patterns/
+    |   |-- README.md
+    |   |-- solid-review.md
+    |   |-- patterns.md
+    |   |-- traceability.md
+    |   `-- code-review-checklist.md
     `-- project-management/
         |-- README.md
         |-- product-backlog.md
@@ -149,6 +159,12 @@ Week 6 maps the Study Planning Agent domain model to a normalized relational sch
 - Final simulated board: 6 Done, 1 In Review, 1 In Progress; PB-03 is unfinished.
 - Existing SQLite application remains the working technical baseline.
 
+## Week 9 - SOLID Refactoring and Design Patterns
+
+Week 9 refactors calendar-provider construction into `factories/calendar_factory.py` and adds tool-call logging through `adapters/logging_calendar.py`. `run.py` selects the configured provider, wraps it with `LoggingCalendarDecorator`, and injects the resulting `CalendarPort` into the existing orchestrator. The domain model, agent goal, and SQLite schema remain unchanged.
+
+Documentation and engineering evidence: [`docs/design-patterns/README.md`](docs/design-patterns/README.md). The Week 9 branch is `week9-solid-patterns`; merge it into `main` after verifying success, controlled failure, missing-input, and persistence scenarios.
+
 ## Development Workflow
 
 The project uses `main` as the stable integrated branch.
@@ -183,7 +199,8 @@ The executable `lab_agent.py` application is unchanged from Week 1. Week 2 chang
 - Week 6: completed - conceptual data model, relational design, normalization and SQLite persistence
 - Week 7: completed - coding standards, code review, branching and traceability
 - Week 8: completed - Scrum sprint planning, Product Backlog, Sprint Board, simulated Daily Scrum, Sprint Review, Retrospective, and XP/TDD overview
-- Week 9: next - SOLID principles, design patterns and agent tool abstractions
+- Week 9: completed - SOLID refactoring, Factory/Adapter/Decorator design patterns, and regression verification
+- Week 10: next - automated testing, TDD, and agent evaluation
 
 ## Course
 

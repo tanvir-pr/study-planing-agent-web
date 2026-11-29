@@ -50,13 +50,19 @@ study-planing-agent-web/
 |   |-- states.py
 |   |-- planner.py
 |   |-- planning_policy.py
+|   |-- planning_agent.py
+|   |-- reflection_agent.py
+|   |-- reflection_demo.py
+|   |-- coordinator.py
 |   `-- orchestrator.py
 |-- tests/
 |   |-- __init__.py
 |   |-- test_planning_policy.py
 |   |-- test_system_planning.py
 |   |-- test_calendar_integration.py
-|   `-- test_acceptance_workflows.py
+|   |-- test_acceptance_workflows.py
+|   |-- test_reflection_agent.py
+|   `-- test_agent_coordination.py
 `-- docs/
     |-- stakeholders.md
     |-- requirements.md
@@ -87,6 +93,13 @@ study-planing-agent-web/
     |   |-- normalization.md
     |   |-- mapping.md
     |   `-- queries.md
+    |-- agent-integration/
+    |   |-- README.md
+    |   |-- architecture.md
+    |   |-- sequence.md
+    |   |-- patterns.md
+    |   |-- traceability.md
+    |   `-- testing.md
     |-- testing/
     |   |-- README.md
     |   |-- test-strategy.md
@@ -191,6 +204,16 @@ python evaluate_agent.py
 python run.py --reset-db
 ```
 
+## Week 11 - Integrated AI-Agent Roles and Reflection
+
+Week 11 adds specialized `PlanningAgent` and `ReflectionAgent` roles controlled by `AgentCoordinator` while preserving the tested Week 10 orchestrator, calendar boundary, SQLite persistence and PlanningPolicy. Reflection only runs after `Completed`; missing-input and failed requests skip review.
+
+- Python files: `agent/planning_agent.py`, `agent/reflection_agent.py`, `agent/coordinator.py`, `agent/reflection_demo.py`.
+- Tests: `tests/test_reflection_agent.py`, `tests/test_agent_coordination.py`.
+- Documentation: `docs/agent-integration/README.md`.
+- Verification: `python -m unittest discover -s tests -v` (13 passing tests).
+- Runtime: `python run.py --reset-db` and `python inspect_database.py`.
+
 ## Development Workflow
 
 The project uses `main` as the stable integrated branch.
@@ -227,7 +250,7 @@ The executable `lab_agent.py` application is unchanged from Week 1. Week 2 chang
 - Week 8: completed - Scrum sprint planning, Product Backlog, Sprint Board, simulated Daily Scrum, Sprint Review, Retrospective, and XP/TDD overview
 - Week 9: completed - SOLID refactoring, Factory/Adapter/Decorator design patterns, and regression verification
 - Week 10: completed - automated testing, TDD, and agent evaluation
-- Week 11: next - integrated AI-agent roles and reflection
+- Week 11: completed - agent planning, memory, reflection, coordination and Mermaid documentation
 
 ## Course
 

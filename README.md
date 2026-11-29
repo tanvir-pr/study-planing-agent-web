@@ -20,6 +20,7 @@ study-planing-agent-web/
 |-- lab_agent.py
 |-- run.py
 |-- inspect_database.py
+|-- evaluate_agent.py
 |-- agent_memory.json
 |-- agent_output.txt
 |-- notes/
@@ -48,7 +49,14 @@ study-planing-agent-web/
 |   |-- __init__.py
 |   |-- states.py
 |   |-- planner.py
+|   |-- planning_policy.py
 |   `-- orchestrator.py
+|-- tests/
+|   |-- __init__.py
+|   |-- test_planning_policy.py
+|   |-- test_system_planning.py
+|   |-- test_calendar_integration.py
+|   `-- test_acceptance_workflows.py
 `-- docs/
     |-- stakeholders.md
     |-- requirements.md
@@ -79,6 +87,12 @@ study-planing-agent-web/
     |   |-- normalization.md
     |   |-- mapping.md
     |   `-- queries.md
+    |-- testing/
+    |   |-- README.md
+    |   |-- test-strategy.md
+    |   |-- tdd-cycle.md
+    |   |-- acceptance-scenarios.md
+    |   `-- agent-evaluation.md
     |-- design-patterns/
     |   |-- README.md
     |   |-- solid-review.md
@@ -165,6 +179,18 @@ Week 9 refactors calendar-provider construction into `factories/calendar_factory
 
 Documentation and engineering evidence: [`docs/design-patterns/README.md`](docs/design-patterns/README.md). The Week 9 branch is `week9-solid-patterns`; merge it into `main` after verifying success, controlled failure, missing-input, and persistence scenarios.
 
+## Week 10 - Testing, TDD and AI-Agent Evaluation
+
+Week 10 adds a separately tested two-hour planning policy, nine automated tests across four test scopes, acceptance checks for safe failure, and a four-scenario agent-evaluation report. See `docs/testing/README.md`.
+
+Run from the project root:
+
+```powershell
+python -m unittest discover -s tests -v
+python evaluate_agent.py
+python run.py --reset-db
+```
+
 ## Development Workflow
 
 The project uses `main` as the stable integrated branch.
@@ -200,7 +226,8 @@ The executable `lab_agent.py` application is unchanged from Week 1. Week 2 chang
 - Week 7: completed - coding standards, code review, branching and traceability
 - Week 8: completed - Scrum sprint planning, Product Backlog, Sprint Board, simulated Daily Scrum, Sprint Review, Retrospective, and XP/TDD overview
 - Week 9: completed - SOLID refactoring, Factory/Adapter/Decorator design patterns, and regression verification
-- Week 10: next - automated testing, TDD, and agent evaluation
+- Week 10: completed - automated testing, TDD, and agent evaluation
+- Week 11: next - integrated AI-agent roles and reflection
 
 ## Course
 

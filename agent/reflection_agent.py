@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field  # Define small, inspectable review results.
 
+from agent.schedule_conflicts import find_schedule_conflicts  # Detect clock-time overlaps, not only identical labels.
+
 
 @dataclass  # Automatically provide a constructor for the review record.
 class ReflectionResult:  # Store the decision and its supporting evidence.
@@ -36,8 +38,12 @@ class ReflectionAgent:  # Review a plan without generating or editing the plan i
             issues.append("one or more sessions violate the planning policy")  # Keep rejection clear.
         slot_values = [item.scheduled_slot for item in plan.items]  # Collect selected slots.
         if len(slot_values) == len(set(slot_values)):  # Require unique slots in this demo.
-            checks.append("calendar slots are unique")  # Record that collisions were absent.
+            checks.append("calendar slots are unique")  # Record that identical labels were absent.
         else:  # A repeated slot would create a scheduling conflict in this simple example.
-            issues.append("duplicate calendar slot detected")  # Report the collision.
+            issues.append("duplicate calendar slot detected")  # Report the identical label.
+        for conflict in find_schedule_conflicts(slot_values):  # Also reject different labels that cover the same time.
+            issues.append(f"scheduling conflict {conflict}")  # Preserve both slot labels for later inspection.
+        if not find_schedule_conflicts(slot_values):  # Record the safe case separately from the identical-label check.
+            checks.append("scheduled times do not overlap")  # Show that clock ranges were compared.
         accepted = len(issues) == 0  # Accept only when every enforced condition holds.
         return ReflectionResult(accepted=accepted, checks=checks, issues=issues)  # Return evidence.

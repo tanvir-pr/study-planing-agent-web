@@ -38,6 +38,12 @@ def build_demo_input():  # Define deterministic domain input that can be compare
 def print_plan(plan):  # Define a presentation helper that displays generated plan items.
     for item in plan.items:  # Iterate through every PlanItem returned by the application layer.
         print(f"PLAN -> {item.scheduled_slot}: {item.assignment.title} ({item.planned_hours} h)")  # Print one readable summary line for each scheduled assignment.
+def present_plan(plan, verdict):  # Show a plan only after reflection has accepted it.
+    if verdict == "accepted":  # A checked plan may be presented as the valid result.
+        print_plan(plan)  # Print the accepted study sessions.
+        return  # Stop after the valid presentation.
+    if verdict == "rejected":  # A rejected candidate must not look like a successful schedule.
+        print("RESULT -> rejected plan was not presented as a valid schedule")  # Explain the withheld result.
 
 if __name__ == "__main__":  # Execute the following composition-root code only when run.py is started directly.
     if "--reset-db" in sys.argv:  # Check whether the user requested a clean database for this run.
@@ -47,12 +53,13 @@ if __name__ == "__main__":  # Execute the following composition-root code only w
     student, assignments = build_demo_input()  # Build the deterministic student and assignment objects.
     no_assignments = "--no-assignments" in sys.argv  # Detect the scenario where the user supplies no assignments.
     calendar_fails = "--calendar-fail" in sys.argv  # Detect the scenario where the external calendar tool fails.
+    schedule_conflict = "--schedule-conflict" in sys.argv  # Detect the scenario where returned study times overlap.
     selected_assignments = [] if no_assignments else assignments  # Select the appropriate assignment list for the requested scenario.
     provider_name = read_provider_name()  # Read provider configuration without importing or constructing a concrete adapter here.
     policy = PlanningPolicy()  # Construct the tested maximum-session-length rule.
     planner = Planner(policy=policy)  # Inject the explicit policy into the planner.
     try:  # Protect composition because invalid provider configuration should produce a controlled message rather than a traceback.
-        base_calendar = CalendarAdapterFactory.create(provider_name=provider_name, should_fail=calendar_fails)  # Ask the Factory for a CalendarPort implementation instead of calling a concrete adapter constructor directly.
+        base_calendar = CalendarAdapterFactory.create(provider_name=provider_name, should_fail=calendar_fails, overlapping=schedule_conflict)  # Ask the Factory for a CalendarPort implementation instead of calling a concrete adapter constructor directly.
     except ValueError as error:  # Handle unsupported provider configuration at the application boundary.
         print(f"CONFIGURATION -> {error}")  # Explain the invalid configuration in one predictable terminal line.
         raise SystemExit(2)  # Stop with a non-zero process code so scripts can detect that configuration failed.
@@ -64,4 +71,4 @@ if __name__ == "__main__":  # Execute the following composition-root code only w
     reflection_agent = ReflectionAgent(policy)  # Share the tested Week 10 policy.
     coordinator = AgentCoordinator(planning_agent, reflection_agent, memory)  # Compose the agent roles.
     plan = coordinator.run(student, selected_assignments)  # Run planning and conditional reflection.
-    print_plan(plan)  # Preserve the original user-facing plan display.
+    present_plan(plan, coordinator.last_verdict)  # Hide a rejected candidate instead of printing it as a valid plan.

@@ -54,6 +54,7 @@ study-planing-agent-web/
 |   |-- reflection_agent.py
 |   |-- reflection_demo.py
 |   |-- coordinator.py
+|   |-- schedule_conflicts.py
 |   `-- orchestrator.py
 |-- tests/
 |   |-- __init__.py
@@ -62,7 +63,8 @@ study-planing-agent-web/
 |   |-- test_calendar_integration.py
 |   |-- test_acceptance_workflows.py
 |   |-- test_reflection_agent.py
-|   `-- test_agent_coordination.py
+|   |-- test_agent_coordination.py
+|   `-- test_safe_scheduling.py
 `-- docs/
     |-- stakeholders.md
     |-- requirements.md
@@ -93,6 +95,10 @@ study-planing-agent-web/
     |   |-- normalization.md
     |   |-- mapping.md
     |   `-- queries.md
+    |-- safe-scheduling/
+    |   |-- README.md
+    |   |-- architecture.md
+    |   `-- traceability.md
     |-- agent-integration/
     |   |-- README.md
     |   |-- architecture.md
@@ -214,6 +220,16 @@ Week 11 adds specialized `PlanningAgent` and `ReflectionAgent` roles controlled 
 - Verification: `python -m unittest discover -s tests -v` (13 passing tests).
 - Runtime: `python run.py --reset-db` and `python inspect_database.py`.
 
+## Safe Scheduling and Agent Reflection
+
+The final challenge detects study times that overlap and stops a rejected plan from being shown as a valid result. Conflict evidence stays in SQLite. See `docs/safe-scheduling/README.md`.
+
+```powershell
+python run.py --reset-db --schedule-conflict
+python inspect_database.py
+python -m unittest discover -s tests -v
+```
+
 ## Development Workflow
 
 The project uses `main` as the stable integrated branch.
@@ -251,6 +267,7 @@ The executable `lab_agent.py` application is unchanged from Week 1. Week 2 chang
 - Week 9: completed - SOLID refactoring, Factory/Adapter/Decorator design patterns, and regression verification
 - Week 10: completed - automated testing, TDD, and agent evaluation
 - Week 11: completed - agent planning, memory, reflection, coordination and Mermaid documentation
+- Final challenge: completed - safe scheduling conflict detection, rejected plans are not presented, and the decision is stored in SQLite
 
 ## Course
 
